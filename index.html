@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F4F8FA" />
+  <meta name="description" content="Portfolio of Clent Joshua Cinco — BSIT-Aviation student and aspiring commercial pilot." />
+  <title>Clent Joshua Cinco | Flight Deck Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Two-toned High-Clarity Light Palette */
+      --sky-50: #f4f8fa;
+      --sky-100: #eaf2f6;
+      --sky-200: #d5e6f0;
+      --aero-blue: #0076ff;
+      --electric-cyan: #00d4ff;
+      --deep-navy: #0b1a30;
+      --slate-gray: #4a5d78;
+
+      --bg: var(--sky-50);
+      --surface: rgba(255, 255, 255, 0.75);
+      --surface-card: rgba(255, 255, 255, 0.85);
+      --text-main: var(--deep-navy);
+      --text-muted: var(--slate-gray);
+      --accent: var(--aero-blue);
+      --accent-bright: var(--electric-cyan);
+      --border: rgba(0, 118, 255, 0.08);
+
+      /* Modern Light Glassmorphism Tokens */
+      --glass-fill: rgba(255, 255, 255, 0.45);
+      --glass-fill-strong: rgba(255, 255, 255, 0.85);
+      --glass-border: rgba(255, 255, 255, 0.6);
+      --glass-highlight: rgba(0, 118, 255, 0.03);
+      --glass-blur: 24px;
+
+      --shadow-sm: 0 4px 12px rgba(11, 26, 48, 0.03);
+      --shadow-md: 0 12px 34px rgba(11, 26, 48, 0.06);
+      --shadow-lg: 0 24px 60px rgba(0, 118, 255, 0.1);
+
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+
+      --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    img { max-width: 100%; display: block; }
+
+    /* Vibrant ambient weather blobs */
+    .bg-blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(140px);
+      pointer-events: none;
+      z-index: -1;
+      transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+    .blob-1 { width: 600px; height: 600px; top: -150px; left: -100px; background: rgba(0, 118, 255, 0.18); }
+    .blob-2 { width: 500px; height: 500px; top: 30%; right: -150px; background: rgba(0, 212, 255, 0.22); }
+    .blob-3 { width: 450px; height: 450px; bottom: -100px; left: 20%; background: rgba(213, 230, 240, 0.6); }
+
+    /* Modern Light Navigation */
+    .site-header {
+      background: var(--glass-fill);
+      backdrop-filter: blur(var(--glass-blur)) saturate(190%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(190%);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-sm);
+      padding: 1.2rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: all 0.3s ease;
+    }
+    .site-header.scrolled { padding: 0.8rem 2rem; background: var(--glass-fill-strong); box-shadow: var(--shadow-md); }
+    .navbar { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo-group { display: flex; align-items: center; gap: 0.7rem; }
+    .logo { font-family: var(--font-display); font-weight: 800; text-decoration: none; color: var(--text-main); font-size: 1.4rem; letter-spacing: -0.02em; background: linear-gradient(135deg, var(--deep-navy), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .logo-tag { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em; color: var(--accent); background: var(--sky-100); padding: 0.2rem 0.6rem; border-radius: 6px; }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-link { position: relative; color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: color 0.25s ease; padding: 0.5rem 0; }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 50%; right: 50%;
+      bottom: -2px;
+      height: 2.5px;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-link:hover, .nav-link.active { color: var(--accent); }
+    .nav-link:hover::after, .nav-link.active::after { left: 0; right: 0; }
+
+    .nav-toggle {
+      display: none;
+      width: 44px; height: 44px;
+      background: var(--glass-fill-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-toggle .bar { width: 20px; height: 2px; border-radius: 2px; background: var(--text-main); transition: all 0.3s ease; }
+    .nav-toggle.open .bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle.open .bar:nth-child(2) { opacity: 0; }
+    .nav-toggle.open .bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Core Section Layouts */
+    .section { padding: 110px 2rem; max-width: 1200px; margin: 0 auto; scroll-margin-top: 88px; opacity: 0; transform: translateY(30px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+    .section.in-view { opacity: 1; transform: translateY(0); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; background: rgba(0, 118, 255, 0.06); padding: 0.3rem 0.8rem; border-radius: 999px; }
+    .section-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.1rem, 1.5rem + 2.5vw, 3rem); letter-spacing: -0.03em; margin-bottom: 2.5rem; color: var(--text-main); }
+
+    /* Ultra-Clean Hero Section */
+    .hero { padding-top: 80px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 4rem; align-items: center; }
+    .hero h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.8rem, 1.8rem + 4vw, 4.8rem); line-height: 1.05; letter-spacing: -0.04em; margin-bottom: 1.2rem; color: var(--text-main); }
+    .hero h1 span { background: linear-gradient(120deg, var(--accent), var(--accent-bright)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-subtitle { color: var(--text-muted); font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem); font-weight: 500; max-width: 34ch; margin-bottom: 2.5rem; }
+
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2.8rem; }
+    .stat { flex: 1 1 160px; padding: 1.2rem; background: var(--surface-card); border: 1px solid var(--glass-border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 0.4rem; }
+    .stat-label { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+    .stat-value { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--text-main); }
+
+    /* Signature Instrument — Airspeed Indicator (ASI) Gauge Look */
+    .asi-wrap { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
+    .airspeed-indicator { width: min(330px, 76vw); aspect-ratio: 1; position: relative; }
+    .asi-bezel {
+      position: absolute; inset: 0; border-radius: 50%;
+      background: var(--glass-fill-strong);
+      border: 4px solid #ffffff;
+      box-shadow: var(--shadow-lg), inset 0 2px 8px rgba(11, 26, 48, 0.08);
+      overflow: hidden;
+    }
+    /* Dynamic Conic Masking for Airspeed Operating Limit Arcs */
+    .asi-dial {
+      position: absolute; inset: 12px; border-radius: 50%;
+      background: #ffffff;
+      box-shadow: inset 0 2px 6px rgba(11, 26, 48, 0.05);
+    }
+    .asi-arcs {
+      position: absolute; inset: 0; border-radius: 50%;
+      background: conic-gradient(
+        from 210deg,
+        #eaf2f6 0deg,
+        #ffffff 40deg,       /* Flap white arc start */
+        #2ecc71 40deg,      /* Green operating range */
+        #2ecc71 170deg,
+        #f1c40f 170deg,     /* Yellow caution range */
+        #f1c40f 230deg,
+        #e74c3c 230deg,     /* Redline Vne mark */
+        #e74c3c 235deg,
+        transparent 235deg
+      );
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 10px), #000 calc(100% - 10px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 10px), #000 calc(100% - 10px));
+      opacity: 0.85;
+    }
+    .asi-face {
+      position: absolute; inset: 24px; border-radius: 50%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .asi-glass-display { text-align: center; z-index: 2; pointer-events: none; margin-top: -10px; }
+    .asi-knots-val { font-family: var(--font-display); font-size: 2.6rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.04em; line-height: 1; }
+    .asi-unit { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; color: var(--accent); font-weight: 700; text-transform: uppercase; margin-top: 4px; }
+    
+    /* Mechanical needle indicator layout */
+    .asi-needle-pivot {
+      position: absolute; inset: 0;
+      transform: rotate(var(--asi-rotation, -120deg));
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 3; pointer-events: none;
+    }
+    .asi-needle {
+      position: absolute; top: 12px; left: calc(50% - 2.5px);
+      width: 5px; height: calc(50% - 8px);
+      background: linear-gradient(to bottom, var(--accent) 80%, var(--deep-navy));
+      border-top-left-radius: 3px; border-top-right-radius: 3px;
+    }
+    .asi-pin-cap {
+      position: absolute; top: calc(50% - 10px); left: calc(50% - 10px);
+      width: 20px; height: 20px; background: #ffffff; border-radius: 50%;
+      border: 4px solid var(--deep-navy); box-shadow: var(--shadow-sm); z-index: 4; pointer-events: none;
+    }
+    .ai-caption { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--text-muted); background: var(--sky-100); padding: 0.3rem 0.8rem; border-radius: 999px; }
+
+    /* Clean About Layout */
+    .about-content { display: flex; align-items: center; gap: 64px; flex-wrap: wrap; }
+    .profile-img-container { flex: 1; min-width: 260px; text-align: center; }
+    .profile-frame { position: relative; display: inline-block; }
+    .profile-frame::before {
+      content: ""; position: absolute; inset: -12px; border-radius: 50%;
+      border: 2px dashed var(--sky-200);
+      animation: spin 50s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .profile-img {
+      width: 240px; height: 240px; border-radius: 50%; object-fit: cover;
+      border: 6px solid #ffffff;
+      box-shadow: var(--shadow-md), 0 0 0 1px var(--border);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .profile-img:hover { transform: scale(1.03); box-shadow: var(--shadow-lg); }
+    .profile-chip {
+      display: inline-block; margin-top: 1.5rem; padding: 0.4rem 1.1rem;
+      font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600;
+      background: #ffffff; border: 1px solid var(--border); border-radius: 999px; color: var(--text-main); box-shadow: var(--shadow-sm);
+    }
+    .about-text { flex: 2; min-width: 320px; }
+    .about-text p { margin-bottom: 1.5rem; color: var(--text-muted); font-size: 1.05rem; }
+    .about-readouts { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--sky-200); }
+
+    /* Interactive 3D Glass Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface-card);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      border: 1px solid var(--glass-border);
+      padding: 2.2rem;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.3s, box-shadow 0.3s, transform 0.15s ease;
+    }
+    .card::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 118, 255, 0.04), transparent 65%);
+      opacity: 0; transition: opacity 0.3s ease; pointer-events: none;
+    }
+    .card:hover::before { opacity: 1; }
+    .card:hover { border-color: var(--accent); box-shadow: var(--shadow-lg); }
+
+    /* High Visibility Tape Skill Meters */
+    .skill-card h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--text-main); }
+    .skill-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+    .skill-value { font-family: var(--font-mono); font-weight: 700; font-size: 0.95rem; color: var(--accent); }
+    .skill-track { position: relative; height: 8px; margin-top: 18px; border-radius: 999px; background: var(--sky-100); overflow: hidden; }
+    .skill-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-bright)); }
+
+    /* Sleek Modern Buttons */
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      background: var(--deep-navy);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      font-family: var(--font-display);
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 10px 25px rgba(11, 26, 48, 0.15);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn:hover { background: var(--accent); box-shadow: 0 12px 30px rgba(0, 118, 255, 0.25); transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+
+    /* Contact Nodes */
+    .contact-list { display: flex; flex-wrap: wrap; gap: 24px; }
+    .contact-item {
+      padding: 1.8rem;
+      background: var(--surface-card);
+      border: 1px solid var(--glass-border);
+      text-decoration: none;
+      color: var(--text-main);
+      flex: 1;
+      min-width: 230px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .contact-item:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .contact-tag { display: inline-block; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; color: var(--accent); background: rgba(0, 118, 255, 0.06); padding: 0.1rem 0.5rem; border-radius: 4px; margin-bottom: 0.8rem; }
+    .contact-item strong { display: block; font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .contact-value { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* HUD Micro-copy / Toast elements */
+    .copy-toast {
+      position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--deep-navy); color: #ffffff; padding: 0.8rem 1.6rem; border-radius: 999px;
+      font-family: var(--font-mono); font-size: 0.85rem; font-weight: 500; opacity: 0; pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); z-index: 200; box-shadow: var(--shadow-lg);
+    }
+    .copy-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .back-to-top {
+      position: fixed; bottom: 32px; right: 32px; width: 48px; height: 48px; border-radius: 50%;
+      background: #ffffff; border: 1px solid var(--sky-200); color: var(--text-main); font-size: 1.2rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden;
+      transform: translateY(10px); transition: all 0.3s ease; z-index: 150; box-shadow: var(--shadow-md);
+    }
+    .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    .back-to-top:hover { border-color: var(--accent); color: var(--accent); }
+
+    .footer { text-align: center; border-top: 1px solid var(--sky-200); background: #ffffff; padding: 2.5rem 2rem; margin-top: 80px; }
+    .footer-inner { display: flex; justify-content: center; align-items: center; gap: 0.8rem; flex-wrap: wrap; color: var(--text-muted); font-size: 0.9rem; font-weight: 500; }
+    .footer-dot { color: var(--accent); font-weight: bold; }
+
+    /* Responsive Adaptation */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; text-align: center; gap: 3rem; }
+      .hero-subtitle { margin-left: auto; margin-right: auto; }
+      .hero-stats { justify-content: center; }
+    }
+    @media (max-width: 760px) {
+      .nav-toggle { display: flex; }
+      .nav-links {
+        display: none; position: absolute; top: 100%; left: 0; width: 100%;
+        background: var(--glass-fill-strong); flex-direction: column; gap: 1.5rem; padding: 2.5rem;
+        border-bottom: 3px solid var(--accent); box-shadow: var(--shadow-lg);
+      }
+      .nav-links.open { display: flex; }
+      .about-content { flex-direction: column; text-align: center; }
+      .section { padding: 75px 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-blob blob-1" data-depth="15" aria-hidden="true"></div>
+  <div class="bg-blob blob-2" data-depth="25" aria-hidden="true"></div>
+  <div class="bg-blob blob-3" data-depth="10" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar">
+      <div class="logo-group">
+        <a href="#home" class="logo">CLENT</a>
+        <span class="logo-tag">FLIGHT DECK v1.0</span>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#contacts" class="nav-link">Contacts</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="section hero" id="home">
+    <div class="hero-copy">
+      <span class="eyebrow">Callsign: CLENT-01</span>
+      <h1>Skyward &amp;<br><span>Code Driven.</span></h1>
+      <p class="hero-subtitle">Aspiring Commercial Pilot &amp; Information Technology Student.</p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-label">Year</span><span class="stat-value">2nd Year</span></div>
+        <div class="stat"><span class="stat-label">Program</span><span class="stat-value">BSIT – Aviation</span></div>
+        <div class="stat"><span class="stat-label">Institution</span><span class="stat-value">St. Alexius College</span></div>
+      </div>
+      <a href="#about" class="btn">Explore Profile</a>
+    </div>
+    <div class="asi-wrap">
+      <div class="airspeed-indicator" id="airspeedIndicator" aria-hidden="true">
+        <div class="asi-bezel">
+          <div class="asi-dial">
+            <div class="asi-arcs"></div>
+            <div class="asi-face">
+              <div class="asi-glass-display">
+                <div class="asi-knots-val" id="asiKnots">0</div>
+                <div class="asi-unit">Knots</div>
+              </div>
+            </div>
+            <div class="asi-needle-pivot" id="asiNeedlePivot">
+              <span class="asi-needle"></span>
+            </div>
+            <span class="asi-pin-cap"></span>
+          </div>
+        </div>
+      </div>
+      <p class="ai-caption">Velocity Profile Indicator</p>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <span class="eyebrow">Waypoint 01</span>
+    <h2 class="section-title">The Flight Plan</h2>
+    <div class="about-content">
+      <div class="profile-img-container">
+        <div class="profile-frame">
+          <img src="cinco.jpg"  class="profile-img">
+        </div>
+        <br>
+        <span class="profile-chip">Pilot / Programmer</span>
+      </div>
+      <div class="about-text card">
+        <p>Hi! I’m an Information Technology student with a strong passion for both technology and aviation. While I’m building my knowledge and skills in IT, my long-term dream is to become a professional pilot. I enjoy learning how technology solves real-world problems, and I’m always eager to explore new ideas and improve my abilities.</p>
+        <p>As a student, I’m dedicated, hardworking, and committed to continuous learning. I believe that discipline, perseverance, and a positive mindset are essential for achieving success—whether in the classroom, the workplace, or the cockpit.
+
+My goal is to become an expert in the field of Information Technology while pursuing a career in aviation. I hope to combine my technical knowledge, problem-solving skills, and passion for flying to make a meaningful impact in both industries. Every step I take today brings me closer to turning my dreams into reality.</p>
+        <div class="about-readouts">
+          <div class="stat"><span class="stat-label">Current Phase</span><span class="stat-value">Active Learning</span></div>
+          <div class="stat"><span class="stat-label">Status</span><span class="stat-value">Clear for Climb</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <span class="eyebrow">Waypoint 02</span>
+    <h2 class="section-title">Instruments &amp; Specs</h2>
+    <div class="grid">
+      <div class="card skill-card">
+        <div class="skill-head">
+          <h3>HTML &amp; CSS</h3>
+          <span class="skill-value">00%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-fill="70"></div></div>
+      </div>
+      <div class="card skill-card">
+        <div class="skill-head">
+          <h3>JavaScript</h3>
+          <span class="skill-value">00%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-fill="55"></div></div>
+      </div>
+      <div class="card skill-card">
+        <div class="skill-head">
+          <h3>Aviation Fundamentals</h3>
+          <span class="skill-value">00%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-fill="65"></div></div>
+      </div>
+      <div class="card skill-card">
+        <div class="skill-head">
+          <h3>Teamwork &amp; CRM</h3>
+          <span class="skill-value">00%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-fill="80"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contacts">
+    <span class="eyebrow">Waypoint 03</span>
+    <h2 class="section-title">Establish Comms</h2>
+    <div class="contact-list">
+      <a href="tel:+6309641355782" class="contact-item" id="phoneContact" data-copy="+639502609121">
+        <span class="contact-tag">Voice</span>
+        <strong>Phone Link</strong>
+        <span class="contact-value">+63 09641355782</span>
+      </a>
+      <a href="https://www.facebook.com/JoshLoml" target="_blank" rel="noopener" class="contact-item">
+        <span class="contact-tag">Social</span>
+        <strong>Facebook</strong>
+        <span class="contact-value">@JoshLoml</span>
+      </a>
+      <a href="https://www.instagram.com/cjos.shh" target="_blank" rel="noopener" class="contact-item">
+        <span class="contact-tag">Social</span>
+        <strong>Instagram</strong>
+        <span class="contact-value">@cjos.shh</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Clent Joshua Cinco</span>
+      <span class="footer-dot">&middot;</span>
+      <span>BSIT Aviation </span>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">&uarr;</button>
+  <div class="copy-toast" id="copyToast">Copied to clipboard</div>
+
+  <script>
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Mobile Menu Toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    const links = document.querySelectorAll('.nav-link');
+    const header = document.getElementById('siteHeader');
+    const sections = document.querySelectorAll('.section');
+    const backToTop = document.getElementById('backToTop');
+    const toast = document.getElementById('copyToast');
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      navToggle.classList.toggle('open', isOpen);
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    links.forEach(link => {
+      link.addEventListener('click', () => {
+        links.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        navLinks.classList.remove('open');
+        navToggle.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Scroll States
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 20);
+      backToTop.classList.toggle('visible', window.scrollY > 400);
+    }, { passive: true });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    });
+
+    // Instrument Tapes (Skills Animation)
+    function animateSkill(card) {
+      const fill = card.querySelector('.skill-fill');
+      const valueEl = card.querySelector('.skill-value');
+      const target = parseInt(fill.getAttribute('data-fill'), 10) || 0;
+
+      if (prefersReducedMotion) {
+        fill.style.width = target + '%';
+        valueEl.textContent = target + '%';
+        return;
+      }
+
+      const duration = 1200;
+      const start = performance.now();
+      function tick(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 4); 
+        const current = Math.round(target * eased);
+        fill.style.width = current + '%';
+        valueEl.textContent = current + '%';
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateSkill(entry.target);
+          skillObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.skill-card').forEach(card => skillObserver.observe(card));
+
+    // Scrollspy Navigation
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          const id = entry.target.getAttribute('id');
+          const matchingLink = document.querySelector('.nav-link[href="#' + id + '"]');
+          if (matchingLink) {
+            links.forEach(l => l.classList.remove('active'));
+            matchingLink.classList.add('active');
+          }
+        }
+      });
+    }, { threshold: 0.25 });
+    sections.forEach(section => sectionObserver.observe(section));
+
+    // Dynamic Micro-Interactions
+    if (!prefersReducedMotion) {
+      // 3D Glass Tilting effect
+      document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mx', x + 'px');
+          card.style.setProperty('--my', y + 'px');
+
+          const rotateX = ((y / rect.height) - 0.5) * -5;
+          const rotateY = ((x / rect.width) - 0.5) * 5;
+          card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0)';
+        });
+      });
+
+      // Background ambient parallax positioning
+      const blobs = document.querySelectorAll('.bg-blob');
+      window.addEventListener('mousemove', (e) => {
+        const cx = (e.clientX / window.innerWidth - 0.5);
+        const cy = (e.clientY / window.innerHeight - 0.5);
+        blobs.forEach(blob => {
+          const depth = parseFloat(blob.getAttribute('data-depth')) || 20;
+          blob.style.transform = `translate(${cx * depth}px, ${cy * depth}px)`;
+        });
+      }, { passive: true });
+
+      // Airspeed Indicator Interactive Response
+      const asiNeedlePivot = document.getElementById('asiNeedlePivot');
+      const asiKnots = document.getElementById('asiKnots');
+      
+      if (asiNeedlePivot && asiKnots) {
+        window.addEventListener('mousemove', (e) => {
+          const cx = (e.clientX / window.innerWidth); // 0 to 1 scaling across browser width
+          
+          // Map browser width to an operational speed scale (40 to 180 Knots)
+          const speed = Math.round(40 + (cx * 140));
+          
+          // Map speed values linearly into degrees of pointer circle rotation
+          // Standard ASI starts roughly at -120deg and swings clockwise
+          const rotationAngle = -120 + ((speed - 40) * 1.85);
+          
+          asiNeedlePivot.style.setProperty('--asi-rotation', `${rotationAngle}deg`);
+          asiKnots.textContent = speed;
+        }, { passive: true });
+      }
+    }
+
+    // Contact Clipboard Linkage
+    const phoneContact = document.getElementById('phoneContact');
+    phoneContact.addEventListener('click', (e) => {
+      e.preventDefault();
+      const rawNum = phoneContact.getAttribute('data-copy');
+      navigator.clipboard.writeText(rawNum).then(() => {
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2500);
+      });
+    });
+  </script>
+</body>
+</html>
